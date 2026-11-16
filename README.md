@@ -222,6 +222,7 @@ Jumlah item per halaman pada daftar menyesuaikan tinggi layar (`public/assets/js
 - Header keamanan (CSP, HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`) dipasang oleh middleware `SecurityHeaders`.
 - Unggahan gambar hanya menerima JPG, PNG, dan WEBP dengan batas ukuran dan dimensi. SVG tidak diterima.
 - Hasil pemeriksaan keamanan dan SEO ada di [laporan-keamanan.md](laporan-keamanan.md).
+- Workflow `.github/workflows/security.yml` menjalankan `composer audit`, Trivy (CVE), semgrep (analisis statis), dan gitleaks (rahasia) pada pull request, mingguan, dan secara manual. Pemindaian ini mendukung PHP, berbeda dengan CodeQL.
 
 Sebelum men-deploy ke produksi:
 

@@ -1,0 +1,70 @@
+name: Security
+
+on:
+  pull_request:
+  schedule:
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  composer-audit:
+    name: Audit dependency Composer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          tools: composer:v2
+
+      - name: Periksa advisori keamanan pada composer.lock
+        run: composer audit --locked
+
+  static-scan:
+    name: SAST, CVE, dan rahasia
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/checkout@v4
+        with:
+          repository: hadymaggot/security-audit-kit
+          path: kit
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r kit/requirements.txt
+
+      - name: Siapkan konfigurasi target
+        run: |
+          cat > kit/config/targets.yml <<EOF
+          name: "Naturally55"
+          base_url: "http://127.0.0.1:8000"
+          tls_host: "127.0.0.1"
+          header_probe_path: "/"
+          code_path: "${GITHUB_WORKSPACE}"
+          EOF
+
+      - name: Pindai Trivy, semgrep, dan gitleaks
+        run: python kit/audit.py deps
+
+      - name: Susun laporan
+        run: python kit/audit.py report
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: laporan-keamanan
+          path: kit/reports/
