@@ -1,0 +1,31 @@
+<!doctype html><html lang="id"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laporan Uji Keamanan</title>
+<style>
+ body{font-family:system-ui,Segoe UI,sans-serif;margin:0;background:#f6f7f9;color:#1b1f24;line-height:1.5}
+ header{background:#14233b;color:#fff;padding:24px 20px} h1{margin:0;font-size:20px}
+ .sub{opacity:.8;font-size:13px;margin-top:4px} main{max-width:1000px;margin:0 auto;padding:20px}
+ h2{border-bottom:2px solid #e3e7ec;padding-bottom:6px;margin-top:32px}
+ .note{background:#fff;border-left:4px solid #14233b;padding:12px 14px;border-radius:6px;font-size:14px}
+ .cards{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+ .card{flex:1;min-width:110px;background:#fff;border-left:5px solid;border-radius:8px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+ .card .n{font-size:26px;font-weight:700} .card .l{font-size:11px;letter-spacing:.05em;color:#555}
+ .card.zero{opacity:.45}
+ .finding{background:#fff;border-radius:8px;padding:14px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+ .finding h3{margin:0 0 8px;font-size:16px} .finding p{margin:6px 0;font-size:14px}
+ .badge{color:#fff;font-size:11px;padding:2px 8px;border-radius:10px;margin-right:8px;vertical-align:middle}
+ pre{background:#0f1b2d;color:#e6edf3;padding:10px 12px;border-radius:6px;overflow:auto;font-size:13px}
+ .ref{color:#555;font-size:12px} table{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #eceff3;font-size:14px} th{background:#eef1f5;font-size:12px;text-transform:uppercase}
+</style>
+<header><h1>Laporan Hasil Uji Keamanan (Otomatis)</h1>
+<div class="sub">Dibuat 2026-11-16 14:30 · Security Audit Kit</div></header>
+<main>
+<h2>1. Metodologi</h2><div class="note">Testing dijalankan otomatis dan non-destruktif ke target yang berwenang diuji. Acuannya OWASP Top 10 2021, OWASP ASVS, dan OWASP Risk Rating Methodology (severity = Likelihood x Impact). Tooling-nya OWASP ZAP, Trivy, dan testssl.sh, ditambah rangkaian regression test buat access control, upload, dan password policy.</div>
+<h2>2. Ringkasan Temuan</h2><div class="cards"><div class='card zero' style='border-color:#7c1313'><div class='n' style='color:#7c1313'>0</div><div class='l'>CRITICAL</div></div><div class='card zero' style='border-color:#b4232a'><div class='n' style='color:#b4232a'>0</div><div class='l'>HIGH</div></div><div class='card zero' style='border-color:#c67b00'><div class='n' style='color:#c67b00'>0</div><div class='l'>MEDIUM</div></div><div class='card zero' style='border-color:#2d7d46'><div class='n' style='color:#2d7d46'>0</div><div class='l'>LOW</div></div><div class='card zero' style='border-color:#555'><div class='n' style='color:#555'>0</div><div class='l'>INFO</div></div><div class='card' style='border-color:#2d7d46'><div class='n' style='color:#2d7d46'>30</div><div class='l'>LULUS</div></div></div>
+<p>Total CVE terdeteksi: <b>0</b>.</p>
+<h2>3. Rincian Temuan & Rekomendasi</h2><p>Tidak ada temuan gagal — semua kontrol yang diuji lolos.</p>
+<h2>4. Daftar CVE</h2>
+<table><thead><tr><th>CVE</th><th>Paket/Lokasi</th><th>Severity</th></tr></thead><tbody><tr><td colspan='3'>Tidak ada CVE terdeteksi.</td></tr></tbody></table>
+<h2>5. Batasan & Pertanggungjawaban</h2><div class="note">Laporan ini hasil automation, bukan pengganti pentest manual. Temuan scanner (misalnya ZAP) bisa false positive dan wajib diverifikasi sebelum severity final dikunci. Celah logika bisnis cuma ketangkep kalau test-nya ditulis khusus. Cakupannya sebatas target &amp; endpoint yang di-config pas dijalanin.</div>
+</main></html>
